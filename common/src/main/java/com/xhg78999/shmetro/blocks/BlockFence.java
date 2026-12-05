@@ -55,14 +55,30 @@ implements IBlock {
         BlockState downState = world.getBlockState(ctx.getClickedPos().below());
         Block left = world.getBlockState(ctx.getClickedPos().relative(facing.getOpposite())).getBlock();
         Block right = world.getBlockState(ctx.getClickedPos().relative(facing.getClockWise())).getBlock();
+        Direction belowFacing = null;
         if (downState.getBlock() instanceof StairBlock && downState.hasProperty((Property)StairBlock.FACING) && downState.hasProperty((Property)StairBlock.HALF) && IBlock.getStatePropertySafe((BlockState)downState, (Property)StairBlock.HALF) == Half.BOTTOM) {
-            Direction belowFacing = (Direction)IBlock.getStatePropertySafe((BlockState)downState, (Property)BlockSimpleStair.FACING);
-            s = left instanceof StairBlock || left instanceof BlockSimpleStair ? (right instanceof StairBlock || right instanceof BlockSimpleStair ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.ORDINARY) : (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE)) : (right instanceof StairBlock || right instanceof BlockSimpleStair ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_MIRRORED) : (belowFacing == facing.getClockWise() ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_DOWN_MIRRORED) : (belowFacing == facing.getOpposite() ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_DOWN) : (BlockState)s.setValue(TYPE, EnumShanghaiFence.ORDINARY))));
+            belowFacing = (Direction)IBlock.getStatePropertySafe((BlockState)downState, (Property)BlockSimpleStair.FACING);
         } else if (downState.getBlock() instanceof BlockSimpleStair) {
-            Direction belowFacing = (Direction)IBlock.getStatePropertySafe((BlockState)downState, (Property)BlockSimpleStair.FACING);
-            s = left instanceof StairBlock || left instanceof BlockSimpleStair ? (right instanceof StairBlock || right instanceof BlockSimpleStair ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.ORDINARY) : (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE)) : (right instanceof StairBlock || right instanceof BlockSimpleStair ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_MIRRORED) : (belowFacing == facing.getClockWise() ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_DOWN_MIRRORED) : (belowFacing == facing.getOpposite() ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_DOWN) : (BlockState)s.setValue(TYPE, EnumShanghaiFence.ORDINARY))));
+            belowFacing = (Direction)IBlock.getStatePropertySafe((BlockState)downState, (Property)BlockSimpleStair.FACING);
+        }
+        if (belowFacing != null) {
+            s = left instanceof StairBlock || left instanceof BlockSimpleStair
+                    ? (right instanceof StairBlock || right instanceof BlockSimpleStair
+                        ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.ORDINARY)
+                        : (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE))
+                    : (right instanceof StairBlock || right instanceof BlockSimpleStair
+                        ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_MIRRORED)
+                        : (belowFacing == facing.getClockWise()
+                            ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_DOWN_MIRRORED)
+                            : (belowFacing == facing.getOpposite()
+                                ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_DOWN)
+                                : (BlockState)s.setValue(TYPE, EnumShanghaiFence.ORDINARY))));
         } else {
-            s = left instanceof StairBlock || left instanceof BlockSimpleStair ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_UP) : (right instanceof StairBlock || right instanceof BlockSimpleStair ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_UP_MIRRORED) : (BlockState)s.setValue(TYPE, EnumShanghaiFence.ORDINARY));
+            s = left instanceof StairBlock || left instanceof BlockSimpleStair
+                    ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_UP)
+                    : (right instanceof StairBlock || right instanceof BlockSimpleStair
+                        ? (BlockState)s.setValue(TYPE, EnumShanghaiFence.SLOPE_TRANSITION_UP_MIRRORED)
+                        : (BlockState)s.setValue(TYPE, EnumShanghaiFence.ORDINARY));
         }
         return s;
     }
