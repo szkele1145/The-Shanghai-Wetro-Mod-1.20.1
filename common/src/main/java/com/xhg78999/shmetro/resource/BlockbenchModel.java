@@ -25,7 +25,19 @@ extends EntityModel<Entity> {
     }
 
     public void parseBBModel(String raw) {
-        JsonObject model = (JsonObject)JsonParser.parseString((String)raw);
+        if (raw == null || raw.trim().isEmpty()) {
+            com.xhg78999.shmetro.Main.LOGGER.warn("BlockbenchModel: empty model input, skipped");
+            this.bone = null;
+            return;
+        }
+        JsonObject model;
+        try {
+            model = (JsonObject)JsonParser.parseString((String)raw);
+        } catch (Exception e) {
+            com.xhg78999.shmetro.Main.LOGGER.catching(e);
+            this.bone = null;
+            return;
+        }
         try {
             JsonObject resolution = model.has("resolution") ? model.getAsJsonObject("resolution") : null;
             int textureWidth = (resolution != null && resolution.has("width")) ? resolution.get("width").getAsInt() : 16;
