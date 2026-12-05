@@ -57,7 +57,7 @@ implements IBlock {
         Block right = world.getBlockState(ctx.getClickedPos().relative(facing.getClockWise())).getBlock();
         Direction belowFacing = null;
         if (downState.getBlock() instanceof StairBlock && downState.hasProperty((Property)StairBlock.FACING) && downState.hasProperty((Property)StairBlock.HALF) && IBlock.getStatePropertySafe((BlockState)downState, (Property)StairBlock.HALF) == Half.BOTTOM) {
-            belowFacing = (Direction)IBlock.getStatePropertySafe((BlockState)downState, (Property)BlockSimpleStair.FACING);
+            belowFacing = (Direction)IBlock.getStatePropertySafe((BlockState)downState, (Property)StairBlock.FACING);
         } else if (downState.getBlock() instanceof BlockSimpleStair) {
             belowFacing = (Direction)IBlock.getStatePropertySafe((BlockState)downState, (Property)BlockSimpleStair.FACING);
         }
