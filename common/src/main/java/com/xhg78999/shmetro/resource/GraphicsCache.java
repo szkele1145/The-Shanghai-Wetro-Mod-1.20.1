@@ -287,8 +287,13 @@ public class GraphicsCache {
             try {
                 GraphicsCache.read(resourceManager, id.toString(), content -> {
                     String name = id.getPath().replace("models/dynamic/", "").replace(".bbmodel", "");
+                    BlockbenchModel model = new BlockbenchModel((String)content);
+                    if (model.bone == null) {
+                        Main.LOGGER.warn(String.format("MTR-SHM: Blockbench model %s failed to parse (bone==null), skipping", name));
+                        return;
+                    }
                     Main.LOGGER.info(String.format("Load Blockbench model %s", name));
-                    newModels.put(name, new BlockbenchModel((String)content));
+                    newModels.put(name, model);
                 });
             }
             catch (Exception e) {
