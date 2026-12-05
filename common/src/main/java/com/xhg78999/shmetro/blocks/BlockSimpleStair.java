@@ -69,7 +69,7 @@ implements IBlock {
     }
 
     public BlockState updateShape(BlockState state, Direction dir, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
-        Direction facing = state.cycle(FACING).getValue(FACING);
+        Direction facing = (Direction)state.getValue(FACING);
         BlockPos posRight = pos.relative(facing.getOpposite());
         BlockPos posLeft = pos.relative(facing.getClockWise());
         return (BlockState)((BlockState)((BlockState)state.setValue((Property)FACING, (Comparable)facing)).setValue((Property)LEFT, (Comparable)Boolean.valueOf(world.getBlockState(posLeft).getBlock() == Blocks.FLOOR_STAIR.get()))).setValue((Property)RIGHT, (Comparable)Boolean.valueOf(world.getBlockState(posRight).getBlock() == Blocks.FLOOR_STAIR.get()));
