@@ -44,7 +44,9 @@ extends EntityModel<Entity> {
             int textureHeight = (resolution != null && resolution.has("height")) ? resolution.get("height").getAsInt() : 16;
             ModelDataWrapper modelDataWrapper = new ModelDataWrapper((Model)this, textureWidth, textureHeight);
             this.bone = new ModelMapper(modelDataWrapper);
-            model.getAsJsonArray("elements").forEach(element -> {
+            JsonArray elements = model.has("elements") && model.get("elements").isJsonArray() ? model.getAsJsonArray("elements") : null;
+            if (elements != null) {
+                elements.forEach(element -> {
                 JsonObject elementObject = element.getAsJsonObject();
                 ModelMapper child = new ModelMapper(modelDataWrapper);
                 Double[] origin = new Double[]{0.0, 0.0, 0.0};
@@ -64,6 +66,7 @@ extends EntityModel<Entity> {
                 child.setRotationAngle(-((float)Math.toRadians(rotation[0])), -((float)Math.toRadians(rotation[1])), (float)Math.toRadians(rotation[2]));
                 child.texOffs(uvOffset[0].intValue(), uvOffset[1].intValue()).addBox(origin[0].floatValue() - posTo[0].floatValue(), origin[1].floatValue() - posTo[1].floatValue(), posFrom[2].floatValue() - origin[2].floatValue(), Math.round(posTo[0].floatValue() - posFrom[0].floatValue()), Math.round(posTo[1].floatValue() - posFrom[1].floatValue()), Math.round(posTo[2].floatValue() - posFrom[2].floatValue()), (float)inflate, mirror);
             });
+            }
             modelDataWrapper.setModelPart(textureWidth, textureHeight);
             this.bone.setModelPart();
         }
