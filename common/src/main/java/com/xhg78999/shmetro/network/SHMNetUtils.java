@@ -25,7 +25,13 @@ public final class SHMNetUtils {
      */
     @SafeVarargs
     public static <T extends BlockEntityMapper> void setTileEntityDataAndWriteUpdate(ServerPlayer player, Consumer<T> setData, T... entities) {
+        if (entities == null) {
+            return;
+        }
         for (T entity : entities) {
+            if (entity == null) {
+                continue;
+            }
             setData.accept(entity);
         }
     }
