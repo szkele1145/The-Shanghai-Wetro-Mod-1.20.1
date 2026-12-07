@@ -60,7 +60,17 @@ implements EntityBlock {
     }
 
     public boolean connectsTo(BlockState state, Direction direction) {
-        return state.getBlock() == Blocks.IRON_FRAME.get();
+        if (state.getBlock() != Blocks.IRON_FRAME.get()) {
+            return false;
+        }
+        // 双方都同意连接：邻居对应反向属性也必须为 true
+        return switch (direction) {
+            case NORTH -> state.getValue(SOUTH);
+            case EAST -> state.getValue(WEST);
+            case SOUTH -> state.getValue(NORTH);
+            case WEST -> state.getValue(EAST);
+            default -> true;
+        };
     }
 
     public boolean connectsTo(BlockState state, boolean isSideSolid, Direction direction) {
