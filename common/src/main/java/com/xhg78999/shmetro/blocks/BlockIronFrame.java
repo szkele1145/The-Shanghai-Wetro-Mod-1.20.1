@@ -15,7 +15,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -24,6 +25,12 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 public class BlockIronFrame
 extends FenceBlock
 implements EntityBlock {
+    public static final BooleanProperty NORTH = BooleanProperty.create("north");
+    public static final BooleanProperty EAST = BooleanProperty.create("east");
+    public static final BooleanProperty SOUTH = BooleanProperty.create("south");
+    public static final BooleanProperty WEST = BooleanProperty.create("west");
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+
     public BlockIronFrame(BlockBehaviour.Properties properties) {
         super(properties);
     }
@@ -37,27 +44,27 @@ implements EntityBlock {
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(new Property[]{NORTH, EAST, WEST, SOUTH, WATERLOGGED});
+        builder.add(NORTH, EAST, SOUTH, WEST, WATERLOGGED);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Level blockGetter = context.getLevel();
-        BlockPos blockPos = context.getClickedPos();
-        FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
-        BlockPos blockPos2 = blockPos.north();
-        BlockPos blockPos3 = blockPos.east();
-        BlockPos blockPos4 = blockPos.south();
-        BlockPos blockPos5 = blockPos.west();
-        BlockState blockState = blockGetter.getBlockState(blockPos2);
-        BlockState blockState2 = blockGetter.getBlockState(blockPos3);
-        BlockState blockState3 = blockGetter.getBlockState(blockPos4);
-        BlockState blockState4 = blockGetter.getBlockState(blockPos5);
-        return (BlockState)((BlockState)((BlockState)((BlockState)((BlockState)super.getStateForPlacement(context).setValue((Property)NORTH, (Comparable)Boolean.valueOf(this.connectsTo(blockState, blockState.isFaceSturdy((BlockGetter)blockGetter, blockPos2, Direction.SOUTH), Direction.SOUTH)))).setValue((Property)EAST, (Comparable)Boolean.valueOf(this.connectsTo(blockState2, blockState2.isFaceSturdy((BlockGetter)blockGetter, blockPos3, Direction.WEST), Direction.WEST)))).setValue((Property)SOUTH, (Comparable)Boolean.valueOf(this.connectsTo(blockState3, blockState3.isFaceSturdy((BlockGetter)blockGetter, blockPos4, Direction.NORTH), Direction.NORTH)))).setValue((Property)WEST, (Comparable)Boolean.valueOf(this.connectsTo(blockState4, blockState4.isFaceSturdy((BlockGetter)blockGetter, blockPos5, Direction.EAST), Direction.EAST)))).setValue((Property)WATERLOGGED, (Comparable)Boolean.valueOf(fluidState.getType() == Fluids.WATER));
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        FluidState fluidState = level.getFluidState(pos);
+        BlockState state = super.getStateForPlacement(context);
+        state = state.setValue(NORTH, connectsTo(level.getBlockState(pos.north()), Direction.SOUTH));
+        state = state.setValue(EAST, connectsTo(level.getBlockState(pos.east()), Direction.WEST));
+        state = state.setValue(SOUTH, connectsTo(level.getBlockState(pos.south()), Direction.NORTH));
+        state = state.setValue(WEST, connectsTo(level.getBlockState(pos.west()), Direction.EAST));
+        return state.setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+    }
+
+    public boolean connectsTo(BlockState state, Direction direction) {
+        return state.getBlock() == Blocks.IRON_FRAME.get();
     }
 
     public boolean connectsTo(BlockState state, boolean isSideSolid, Direction direction) {
-        Block block = state.getBlock();
-        return block == Blocks.IRON_FRAME.get();
+        return connectsTo(state, direction);
     }
 
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
