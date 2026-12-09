@@ -77,6 +77,26 @@ implements EntityBlock {
         return connectsTo(state, direction);
     }
 
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
+        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+        if (level.isClientSide()) {
+            return;
+        }
+        BlockState ns = state;
+        boolean changed = false;
+        boolean n = connectsTo(level.getBlockState(pos.north()), Direction.SOUTH);
+        boolean e = connectsTo(level.getBlockState(pos.east()), Direction.WEST);
+        boolean s = connectsTo(level.getBlockState(pos.south()), Direction.NORTH);
+        boolean w = connectsTo(level.getBlockState(pos.west()), Direction.EAST);
+        if (state.getValue(NORTH) != n) { ns = ns.setValue(NORTH, n); changed = true; }
+        if (state.getValue(EAST) != e) { ns = ns.setValue(EAST, e); changed = true; }
+        if (state.getValue(SOUTH) != s) { ns = ns.setValue(SOUTH, s); changed = true; }
+        if (state.getValue(WEST) != w) { ns = ns.setValue(WEST, w); changed = true; }
+        if (changed) {
+            level.setBlockAndUpdate(pos, ns);
+        }
+    }
+
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BlockEntityIronFrame(pos, state);
     }
