@@ -63,7 +63,14 @@ extends BlockAPGGlass {
         if (facing == null || facing.getAxis() == Direction.Axis.Y) {
             facing = Direction.NORTH;
         }
-        return IBlock.isReplaceable((BlockPlaceContext)ctx, (Direction)Direction.UP, (int)2) ? (BlockState)((BlockState)this.getAdditionalState(ctx.getClickedPos(), facing).setValue((Property)FACING, (Comparable)facing)).setValue((Property)HALF, (Comparable)DoubleBlockHalf.LOWER) : null;
+        if (!IBlock.isReplaceable((BlockPlaceContext)ctx, (Direction)Direction.UP, (int)2)) {
+            return null;
+        }
+        BlockState state = (BlockState)((BlockState)this.getAdditionalState(ctx.getClickedPos(), facing).setValue((Property)FACING, (Comparable)facing)).setValue((Property)HALF, (Comparable)DoubleBlockHalf.LOWER);
+        // 与 updateShape 保持一致：左侧有门/玻璃则 MIRRORED=false，否则为 true
+        BlockState leftState = ctx.getLevel().getBlockState(ctx.getClickedPos().relative(facing.getOpposite()));
+        boolean leftValid = leftState.getBlock() instanceof BlockRailingDoor || leftState.getBlock() instanceof BlockRailingGlass;
+        return (BlockState)state.setValue((Property)MIRRORED, (Comparable)Boolean.valueOf(!leftValid));
     }
 
     public BlockState rotate(BlockState state, Rotation rotation) {
