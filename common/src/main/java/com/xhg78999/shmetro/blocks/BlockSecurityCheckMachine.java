@@ -23,6 +23,9 @@ implements IBlock {
 
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         Direction facing = ctx.getHorizontalDirection();
+        if (facing == null || facing.getAxis() == Direction.Axis.Y) {
+            facing = Direction.NORTH;
+        }
         return (BlockState)this.defaultBlockState().setValue((Property)FACING, (Comparable)facing);
     }
 
