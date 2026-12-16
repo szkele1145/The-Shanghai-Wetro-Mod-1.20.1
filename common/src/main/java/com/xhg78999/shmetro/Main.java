@@ -122,6 +122,7 @@ public class Main {
         registries.registerBlockAndItem("shm_sign_13_even", Blocks.SHM_SIGN_13_EVEN, CreativeTab.SHNAVIGATE);
         registries.registerBlockAndItem("shm_sign_13_odd", Blocks.SHM_SIGN_13_ODD, CreativeTab.SHNAVIGATE);
         registries.registerBlockAndItem("shm_sign_pole", Blocks.SHM_SIGN_POLE, CreativeTab.SHNAVIGATE);
+        registries.registerBlockAndItem("shm_sign_middle", Blocks.SHM_SIGN_MIDDLE, CreativeTab.SHNAVIGATE, "tooltip.shmetro.sh_sign_middle");
         registries.registerBlockAndItem("station_info_single", Blocks.STN_INF_BOARD_SINGLE, CreativeTab.SHNAVIGATE);
         registries.registerBlockAndItem("station_info_double", Blocks.STN_INF_BOARD_DOUBLE, CreativeTab.SHNAVIGATE);
         registries.registerBlockAndItem("tips_monitor", Blocks.TIPS_MONITOR, CreativeTab.SHNAVIGATE);
