@@ -88,6 +88,8 @@
     "block.shmetro.passing_exit_2020":  "出站闸机（2020年样式）",
     "block.shmetro.passing_entrance_2010":  "进站闸机（2010年样式）",
     "block.shmetro.passing_exit_2010":  "出站闸机（2010年样式）",
+    "block.shmetro.passing_entrance_2008":  "进站闸机（2008年样式）",
+    "block.shmetro.passing_exit_2008":  "出站闸机（2008年样式）",
     "block.shmetro.passing_entrance_2000":  "进站闸机（2000年样式）",
     "block.shmetro.passing_exit_2000":  "出站闸机（2000年样式）",
     "block.shmetro.psd_controller":  "屏蔽门控制器",
