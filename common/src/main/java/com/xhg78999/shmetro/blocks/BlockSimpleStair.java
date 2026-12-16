@@ -70,9 +70,9 @@ implements IBlock {
 
     public BlockState updateShape(BlockState state, Direction dir, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
         Direction facing = IBlock.getStatePropertySafe(state, FACING);
-if (facing == null || facing.getAxis() == Direction.Axis.Y) {
-    facing = Direction.NORTH;
-}
+        if (facing == null || facing.getAxis() == Direction.Axis.Y) {
+            facing = Direction.NORTH;
+        }
         BlockPos posRight = pos.relative(facing.getOpposite());
         BlockPos posLeft = pos.relative(facing.getClockWise());
         Block floorStair = Blocks.FLOOR_STAIR.get();

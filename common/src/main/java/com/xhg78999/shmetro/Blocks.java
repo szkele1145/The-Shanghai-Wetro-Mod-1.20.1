@@ -30,7 +30,6 @@ import com.xhg78999.shmetro.blocks.BlockShanghaiPSDGlass;
 import com.xhg78999.shmetro.blocks.BlockShanghaiPSDTop;
 import com.xhg78999.shmetro.blocks.BlockShanghaiSign;
 import com.xhg78999.shmetro.blocks.BlockShanghaiSignPole;
-import com.xhg78999.shmetro.blocks.BlockShanghaiStationNameOnWall;
 import com.xhg78999.shmetro.blocks.BlockShanghaiTicketMachine;
 import com.xhg78999.shmetro.blocks.BlockSimpleStair;
 import com.xhg78999.shmetro.blocks.BlockStationInfoBoardDouble;
@@ -146,7 +145,6 @@ public interface Blocks {
     public static final RegistryObject<Block> SH_METRO_MAP_GEO = new RegistryObject(() -> new BlockTipBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.GLASS).destroyTime(1.0f)));
     public static final RegistryObject<Block> CARPET = new RegistryObject(() -> new BlockFloorStickers(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.GLASS).destroyTime(1.0f)));
     public static final RegistryObject<Block> GD = new RegistryObject(() -> new BlockGlobalDirection(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.GLASS).destroyTime(1.0f)));
-    public static final RegistryObject<Block> STN_NAME_WALL = new RegistryObject(() -> new BlockShanghaiStationNameOnWall(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.GLASS).destroyTime(1.0f)));
     public static final RegistryObject<Block> PLATFORM_MONITOR = new RegistryObject(() -> new BlockPlatformMonitor(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).sound(SoundType.METAL).destroyTime(1.0f)));
     public static final RegistryObject<Block> PSD_CONTROLLER = new RegistryObject(() -> new BlockPlatformMonitor(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).sound(SoundType.METAL).destroyTime(1.0f)));
     public static final RegistryObject<Block> WETFLOOR = new RegistryObject(() -> new BlockWetFloor(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.GLASS).destroyTime(1.0f)));

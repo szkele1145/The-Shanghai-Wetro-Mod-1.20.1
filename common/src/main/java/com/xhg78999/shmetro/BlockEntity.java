@@ -11,7 +11,6 @@ import com.xhg78999.shmetro.entity.BlockEntityGlobalPosition;
 import com.xhg78999.shmetro.entity.BlockEntityIronFrame;
 import com.xhg78999.shmetro.entity.BlockEntityPassing;
 import com.xhg78999.shmetro.entity.BlockEntitySecurityCheckPole;
-import com.xhg78999.shmetro.entity.BlockEntityShanghaiStationNameOnWall;
 import com.xhg78999.shmetro.entity.BlockEntityStationInfoBoardDouble;
 import com.xhg78999.shmetro.entity.BlockEntityStationInfoBoardSingle;
 import mtr.RegistryObject;
@@ -43,7 +42,6 @@ public interface BlockEntity {
     public static final RegistryObject<BlockEntityType<BlockEntityPassing>> PASSING_2020_OUT_TILE_ENTITY = new RegistryObject(() -> RegistryUtilities.getBlockEntityType((pos, state) -> new BlockEntityPassing(pos, state, 3, false), (Block)((Block)Blocks.SH_PASS_2020_EXIT.get())));
     public static final RegistryObject<BlockEntityType<BlockEntityStationInfoBoardSingle>> STATION_INFO_BOARD_SINGLE_TILE_ENTITY = new RegistryObject(() -> RegistryUtilities.getBlockEntityType(BlockEntityStationInfoBoardSingle::new, (Block)((Block)Blocks.STN_INF_BOARD_SINGLE.get())));
     public static final RegistryObject<BlockEntityType<BlockEntityStationInfoBoardDouble>> STATION_INFO_BOARD_DOUBLE_TILE_ENTITY = new RegistryObject(() -> RegistryUtilities.getBlockEntityType(BlockEntityStationInfoBoardDouble::new, (Block)((Block)Blocks.STN_INF_BOARD_DOUBLE.get())));
-    public static final RegistryObject<BlockEntityType<BlockEntityShanghaiStationNameOnWall>> STATION_NAME_ONWALL_TILE_ENTITY = new RegistryObject(() -> RegistryUtilities.getBlockEntityType(BlockEntityShanghaiStationNameOnWall::new, (Block)((Block)Blocks.STN_NAME_WALL.get())));
     public static final RegistryObject<BlockEntityType<BlockShanghaiSign.TileEntityRailwaySign>> SHM_SIGN_2_EVEN_TILE_ENTITY = new RegistryObject(() -> RegistryUtilities.getBlockEntityType((pos, state) -> new BlockShanghaiSign.TileEntityRailwaySign(2, false, pos, state), (Block)((Block)Blocks.SHM_SIGN_2_EVEN.get())));
     public static final RegistryObject<BlockEntityType<BlockShanghaiSign.TileEntityRailwaySign>> SHM_SIGN_2_ODD_TILE_ENTITY = new RegistryObject(() -> RegistryUtilities.getBlockEntityType((pos, state) -> new BlockShanghaiSign.TileEntityRailwaySign(2, true, pos, state), (Block)((Block)Blocks.SHM_SIGN_2_ODD.get())));
     public static final RegistryObject<BlockEntityType<BlockShanghaiSign.TileEntityRailwaySign>> SHM_SIGN_3_EVEN_TILE_ENTITY = new RegistryObject(() -> RegistryUtilities.getBlockEntityType((pos, state) -> new BlockShanghaiSign.TileEntityRailwaySign(3, false, pos, state), (Block)((Block)Blocks.SHM_SIGN_3_EVEN.get())));

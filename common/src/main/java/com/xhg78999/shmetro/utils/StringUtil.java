@@ -9,8 +9,7 @@ import java.util.regex.Pattern;
  * 形如 {@code "人民广场|People's Square||换乘 1 号线"}。</p>
  *
  * <p>热路径说明：{@link #getCjkMain} / {@link #getEngMain} 会在方块实体渲染器
- * （{@code RenderStationInfoSingle} / {@code RenderStationInfoDouble} /
- * {@code RenderStationNameWall}）里每帧被调用。原实现是
+ * （{@code RenderStationInfoSingle} / {@code RenderStationInfoDouble}）里每帧被调用。原实现是
  * {@code name.split("\\|\\|")} —— JDK 的 {@code String.split(regex, limit)} 内部为
  * {@code Pattern.compile(regex).split(this, limit)}，且其免编译 fastpath 只覆盖
  * 「单字符非元字符」与「两字符反斜杠转义」，{@code "\\|\\|"} 有 4 个字符，
@@ -57,7 +56,7 @@ public class StringUtil {
      * 一次性解析出中文主名与英文主名。
      *
      * <p>热路径说明：站名渲染器（{@code RenderStationInfoSingle} /
-     * {@code RenderStationInfoDouble} / {@code RenderStationNameWall}）每帧都会
+     * {@code RenderStationInfoDouble}）每帧都会
      * 对<b>同一个</b>站名字符串先后调用 {@link #getCjkMain} 和 {@link #getEngMain}，
      * 两个方法各自独立做一次 {@code split("\\|\\|")} + 一次 {@code split("\\|")}，
      * 等于把同一份解析工作做了两遍。调用方若只需要中英文两段，用本方法
