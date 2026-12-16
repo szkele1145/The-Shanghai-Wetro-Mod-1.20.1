@@ -25,7 +25,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
  *
  * <h2>上游缺陷与本文档的修正</h2>
  *
- * <p>上游原件这 9 个类一律直接写 {@code ctx.getClickedFace()}，
+ * <p>上游原件这 12 个壁挂类一律直接写 {@code ctx.getClickedFace()}，
  * 用玩家的点击面做 {@code FACING} —— 语义上是对的（点哪面墙就贴哪面墙），
  * 但<b>没有处理点中顶面/底面的情况</b>：此时 {@code getClickedFace()} 返回
  * {@code UP}/{@code DOWN}，而 {@code FACING} 属性只接受水平四方向，
@@ -37,7 +37,9 @@ import net.minecraft.world.item.context.BlockPlaceContext;
  * 但代价是<b>贴墙朝向整个错位</b>：玩家面朝北、点西墙，
  * 结果是薄板贴到北墙上。1.1.36 / 1.1.37 分批修正了这些类。</p>
  *
- * <p>此处把修正逻辑收敛成单一实现，避免 9 个类各自维护一份而再次走偏。</p>
+ * <p>此处把修正逻辑收敛成单一实现，避免 12 个类各自维护一份而再次走偏。
+ * （调用方共 12 个方块类；{@code BlockUndersignTip} 继承 {@code BlockTipBlock}，
+ * 不直接调用本工具。后续新增壁挂类方块应一律走这里，不要再逐类复制判定逻辑。）</p>
  */
 public final class WallPlacementUtil {
 
