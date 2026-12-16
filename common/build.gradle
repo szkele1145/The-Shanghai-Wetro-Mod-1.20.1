@@ -144,6 +144,31 @@ tasks.register("checkResourceLinks") {
 				}
 			}
 		}
+		// 1c) every loot entry item is registered.
+		// A loot table that drops "shmetro:<name>" where <name> was never
+		// registered as an item (registerBlockAndItem / registerItem) loads
+		// fine and simply drops nothing -- the same silent failure mode as a
+		// missing loot table, one level deeper. (This is exactly the psd_top
+		// case build 1.4.4 had to clean up by hand.)
+		def itemRegistered = [] as Set
+		def itemMatcher = mainText =~ /register(?:BlockAndItem|Item)\("([a-z0-9_]+)"/
+		while (itemMatcher.find()) {
+			itemRegistered.add(itemMatcher.group(1))
+		}
+		if (lootTablesDir.exists()) {
+			fileTree(lootTablesDir) { include "*.json" }.files.each { File f ->
+				def txt = f.getText("UTF-8")
+				def m = txt =~ /"name"\s*:\s*"shmetro:([a-z0-9_]+)"/
+				def seen = [] as Set
+				while (m.find()) {
+					def itemName = m.group(1)
+					if (!seen.add(itemName)) continue
+					if (!itemRegistered.contains(itemName)) {
+						problems << "loot_tables/blocks/" + f.name + " drops unregistered item 'shmetro:" + itemName + "'"
+					}
+				}
+			}
+		}
 
 		// 2) blockstate -> model
 		def blockstateFiles = fileTree(blockstatesDir) { include "*.json" }.files
