@@ -20,7 +20,7 @@ public class Main {
      * common/build.gradle 閻?checkModVersion 娴犺濮熸导姘躬娴滃矁鈧懍绗夋稉鈧懛瀛樻閻╁瓨甯寸拋鈺傜€鍝勩亼鐠愩儻绱?
      * 闁灝鍘ら崣鎴濈閸戝搫鎯庨崝銊︽）韫囨鍣烽悧鍫熸拱閸欑兘妾查弮褏娈戞禍褏澧块妴?
      */
-    public static final String MOD_VERSION = "1.4.9";
+    public static final String MOD_VERSION = "1.5.0";
     public static final Logger LOGGER = LogManager.getLogger((String)"shmetro");
 
     public static void init(RegistriesWrapper registries) {
@@ -58,6 +58,8 @@ public class Main {
         registries.registerBlockAndItem("passing_exit_2010", Blocks.SH_PASS_2010_EXIT, CreativeTab.SHFACILITIES);
         registries.registerBlockAndItem("passing_entrance_2020", Blocks.SH_PASS_2020_ENTRANCE, CreativeTab.SHFACILITIES);
         registries.registerBlockAndItem("passing_exit_2020", Blocks.SH_PASS_2020_EXIT, CreativeTab.SHFACILITIES);
+        registries.registerBlockAndItem("passing_entrance_2008", Blocks.SH_PASS_2008_ENTRANCE, CreativeTab.SHFACILITIES);
+        registries.registerBlockAndItem("passing_exit_2008", Blocks.SH_PASS_2008_EXIT, CreativeTab.SHFACILITIES);
         registries.registerBlockAndItem("belief_beacon", Blocks.BELIEF_BEACON, CreativeTab.SHNAVIGATE);
         registries.registerBlockAndItem("belief_beacon_onwall", Blocks.BELIEF_BEACON_ONWALL, CreativeTab.SHNAVIGATE);
         registries.registerBlockAndItem("belief_beacon_pole", Blocks.BELIEF_BEACON_POLE, CreativeTab.SHNAVIGATE);
