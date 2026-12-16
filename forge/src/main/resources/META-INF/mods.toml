@@ -34,3 +34,9 @@ mandatory = true
 versionRange = "[0,)"
 ordering = "AFTER"
 side = "BOTH"
+
+# Mixin 配置登记: Forge 端通过 mods.toml 的 [[mixins]] 段加载,
+# 只在 fabric.mod.json 里登记的话 forge 客户端的 MTRSignMixin /
+# DynamicRefreshMixin 不会生效(线路牌自绘与动态图刷新静默失效)。
+[[mixins]]
+config = "shmetro.mixins.json"
