@@ -14,10 +14,10 @@ import net.minecraft.resources.ResourceLocation;
 
 public class SHMPacketTrainDataGuiServer
 extends PacketTrainDataBase {
-    /** 单个指示牌的最大格数(BlockShanghaiSign.length 的合法上界)。 */
-    private static final int MAX_SIGN_LENGTH = 13;
-    /** 选中线路 ID 的合理上限(实际线路数量级远小于此)。 */
-    private static final int MAX_SELECTED_IDS = 4096;
+    /** 单个指示牌的最大格数(BlockShanghaiSign.length 的合法上界)。客户端发送端共用同一常量, 避免两端漂移。 */
+    public static final int MAX_SIGN_LENGTH = 13;
+    /** 选中线路 ID 的合理上限(实际线路数量级远小于此)。客户端发送端共用同一常量, 避免两端漂移。 */
+    public static final int MAX_SELECTED_IDS = 4096;
 
     public static void openSHMSignScreenS2C(ServerPlayer player, BlockPos signPos) {
         FriendlyByteBuf packet = new FriendlyByteBuf(Unpooled.buffer());
