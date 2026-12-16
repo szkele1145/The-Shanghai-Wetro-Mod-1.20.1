@@ -112,6 +112,8 @@ public class MainClient {
         RegistryClient.registerTileEntityRenderer((BlockEntityType)((BlockEntityType)BlockEntity.IRON_FRAME_TILE_ENTITY.get()), RenderEntityIronFrame::new);
         RegistryClient.registerTileEntityRenderer((BlockEntityType)((BlockEntityType)BlockEntity.PASSING_2000_IN_TILE_ENTITY.get()), dispatcher -> new RenderSpecialPassing((BlockEntityRenderDispatcher)dispatcher, 0));
         RegistryClient.registerTileEntityRenderer((BlockEntityType)((BlockEntityType)BlockEntity.PASSING_2000_OUT_TILE_ENTITY.get()), dispatcher -> new RenderSpecialPassing((BlockEntityRenderDispatcher)dispatcher, 0));
+        RegistryClient.registerTileEntityRenderer((BlockEntityType)((BlockEntityType)BlockEntity.PASSING_2008_IN_TILE_ENTITY.get()), dispatcher -> new RenderSpecialPassing((BlockEntityRenderDispatcher)dispatcher, 1));
+        RegistryClient.registerTileEntityRenderer((BlockEntityType)((BlockEntityType)BlockEntity.PASSING_2008_OUT_TILE_ENTITY.get()), dispatcher -> new RenderSpecialPassing((BlockEntityRenderDispatcher)dispatcher, 1));
         RegistryClient.registerTileEntityRenderer((BlockEntityType)((BlockEntityType)BlockEntity.PASSING_2010_IN_TILE_ENTITY.get()), dispatcher -> new RenderSpecialPassing((BlockEntityRenderDispatcher)dispatcher, 2));
         RegistryClient.registerTileEntityRenderer((BlockEntityType)((BlockEntityType)BlockEntity.PASSING_2010_OUT_TILE_ENTITY.get()), dispatcher -> new RenderSpecialPassing((BlockEntityRenderDispatcher)dispatcher, 2));
         RegistryClient.registerTileEntityRenderer((BlockEntityType)((BlockEntityType)BlockEntity.PASSING_2020_IN_TILE_ENTITY.get()), dispatcher -> new RenderSpecialPassing((BlockEntityRenderDispatcher)dispatcher, 3));
