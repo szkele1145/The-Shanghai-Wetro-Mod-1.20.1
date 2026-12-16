@@ -188,6 +188,8 @@ public class Main {
         registries.registerBlockEntityType("security_check_pole", BlockEntity.SECURITY_CHECK_POLE_TILE_ENTITY);
         registries.registerBlockEntityType("passing_2000_entrance", BlockEntity.PASSING_2000_IN_TILE_ENTITY);
         registries.registerBlockEntityType("passing_2000_exit", BlockEntity.PASSING_2000_OUT_TILE_ENTITY);
+        registries.registerBlockEntityType("passing_2008_entrance", BlockEntity.PASSING_2008_IN_TILE_ENTITY);
+        registries.registerBlockEntityType("passing_2008_exit", BlockEntity.PASSING_2008_OUT_TILE_ENTITY);
         registries.registerBlockEntityType("passing_2010_entrance", BlockEntity.PASSING_2010_IN_TILE_ENTITY);
         registries.registerBlockEntityType("passing_2010_exit", BlockEntity.PASSING_2010_OUT_TILE_ENTITY);
         registries.registerBlockEntityType("passing_2020_entrance", BlockEntity.PASSING_2020_IN_TILE_ENTITY);
