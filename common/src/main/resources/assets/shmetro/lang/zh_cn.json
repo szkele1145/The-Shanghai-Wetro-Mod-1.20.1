@@ -261,5 +261,7 @@
     "block.shmetro.shm_sign_8_odd":  "上海地铁指示牌",
     "block.shmetro.shm_sign_9_even":  "上海地铁指示牌",
     "block.shmetro.shm_sign_9_odd":  "上海地铁指示牌",
-    "block.shmetro.prohibited_list":  "上海地铁禁止携带物品告示牌"
+    "block.shmetro.prohibited_list":  "上海地铁禁止携带物品告示牌",
+    "block.shmetro.floor_warning":  "上海地铁安全警示地贴",
+    "item.shmetro.floor_warning":  "上海地铁安全警示地贴"
 }

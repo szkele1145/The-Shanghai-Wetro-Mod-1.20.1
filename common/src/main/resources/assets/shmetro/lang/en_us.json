@@ -261,5 +261,7 @@
     "block.shmetro.shm_sign_8_odd":  "Shanghai Metro Sign",
     "block.shmetro.shm_sign_9_even":  "Shanghai Metro Sign",
     "block.shmetro.shm_sign_9_odd":  "Shanghai Metro Sign",
-    "block.shmetro.prohibited_list":  "Shanghai Metro Prohibited Items Sign"
+    "block.shmetro.prohibited_list":  "Shanghai Metro Prohibited Items Sign",
+    "block.shmetro.floor_warning":  "Shanghai Metro Floor Warning Sticker",
+    "item.shmetro.floor_warning":  "Shanghai Metro Floor Warning Sticker"
 }

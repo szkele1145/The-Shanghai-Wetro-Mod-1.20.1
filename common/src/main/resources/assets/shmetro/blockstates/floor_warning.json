@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "shmetro:block/floor_warning",
+			"y": 180
+		},
+		"facing=east": {
+			"model": "shmetro:block/floor_warning",
+			"y": 270
+		},
+		"facing=south": {
+			"model": "shmetro:block/floor_warning"
+		},
+		"facing=west": {
+			"model": "shmetro:block/floor_warning",
+			"y": 90
+		}
+	}
+}

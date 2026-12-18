@@ -12,6 +12,7 @@ import com.xhg78999.shmetro.blocks.BlockEmergencyExit;
 import com.xhg78999.shmetro.blocks.BlockEmergencyStop;
 import com.xhg78999.shmetro.blocks.BlockFence;
 import com.xhg78999.shmetro.blocks.BlockFloorStickers;
+import com.xhg78999.shmetro.blocks.BlockFloorWarning;
 import com.xhg78999.shmetro.blocks.BlockGlobalDirection;
 import com.xhg78999.shmetro.blocks.BlockIronFrame;
 import com.xhg78999.shmetro.blocks.BlockIsolationFence;
@@ -145,6 +146,7 @@ public interface Blocks {
     public static final RegistryObject<Block> PLATFORM_MONITOR = new RegistryObject(() -> new BlockPlatformMonitor(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).sound(SoundType.METAL).destroyTime(1.0f)));
     public static final RegistryObject<Block> PSD_CONTROLLER = new RegistryObject(() -> new BlockPlatformMonitor(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).sound(SoundType.METAL).destroyTime(1.0f)));
     public static final RegistryObject<Block> WETFLOOR = new RegistryObject(() -> new BlockWetFloor(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.GLASS).destroyTime(1.0f)));
+    public static final RegistryObject<Block> FLOOR_WARNING = new RegistryObject(() -> new BlockFloorWarning(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.GLASS).destroyTime(1.0f)));
     public static final RegistryObject<Block> FENCE_LINE1 = new RegistryObject(() -> new BlockFence(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.METAL).destroyTime(1.0f)));
     public static final RegistryObject<Block> FENCE_LINE9 = new RegistryObject(() -> new BlockFence(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.METAL).destroyTime(1.0f)));
     public static final RegistryObject<Block> FLOOR_STAIR = new RegistryObject(() -> new BlockSimpleStair(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).sound(SoundType.STONE).destroyTime(1.0f)));

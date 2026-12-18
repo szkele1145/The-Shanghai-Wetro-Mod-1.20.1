@@ -20,7 +20,7 @@ public class Main {
      * common/build.gradle 閻?checkModVersion 娴犺濮熸导姘躬娴滃矁鈧懍绗夋稉鈧懛瀛樻閻╁瓨甯寸拋鈺傜€鍝勩亼鐠愩儻绱?
      * 闁灝鍘ら崣鎴濈閸戝搫鎯庨崝銊︽）韫囨鍣烽悧鍫熸拱閸欑兘妾查弮褏娈戞禍褏澧块妴?
      */
-    public static final String MOD_VERSION = "1.5.7";
+    public static final String MOD_VERSION = "1.5.8";
     public static final Logger LOGGER = LogManager.getLogger((String)"shmetro");
 
     public static void init(RegistriesWrapper registries) {
@@ -145,6 +145,7 @@ public class Main {
         registries.registerBlockAndItem("baffle", Blocks.BAFFLE, CreativeTab.SHFACILITIES);
         registries.registerBlockAndItem("isolation_fence", Blocks.ISOLATION_FENCE, CreativeTab.SHFACILITIES);
         registries.registerBlockAndItem("wetfloor", Blocks.WETFLOOR, CreativeTab.SHFACILITIES);
+        registries.registerBlockAndItem("floor_warning", Blocks.FLOOR_WARNING, CreativeTab.SHBLOCKS);
         registries.registerBlockAndItem("fence_line1", Blocks.FENCE_LINE1, CreativeTab.SHBLOCKS);
         registries.registerBlockAndItem("fence_line9", Blocks.FENCE_LINE9, CreativeTab.SHBLOCKS);
         registries.registerBlockAndItem("emergency_exit", Blocks.EMERGENCY_EXIT, CreativeTab.SHFACILITIES);
